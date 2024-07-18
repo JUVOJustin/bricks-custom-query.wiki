@@ -29,8 +29,8 @@ Query_Registry::set(
 To retrieve the loop object for the registered custom query in Bricks, you can use:
 
 ```php
-$loop_obj = $GLOBALS[ 'query_name_obj' ];
+$loop_obj = $GLOBALS[ 'query-name_obj' ];
 ```
-The 'loop_name' part has to be replaced with the name of your query.
+The 'query-name' part has to be replaced with the name of your query.
 
 This enables you to integrate custom data sources or complex queries into your Bricks Builder layouts, providing greater flexibility and customization for your website projects.
