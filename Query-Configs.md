@@ -57,3 +57,20 @@ Query_Registry::set(
 )->per_page_control(false);
 ```
 To keep the control but change the label, pass a second parameter: ->per_page_control(true, 'Per page');
+
+# Multisite Control
+To control which site of a multisite network to query the items from, you can enable the multisite control. This will create a select control, to choose from all available sites of the network. It only works in the context of WordPress native queries, not for "Others". If used, queries will be executed in the context of the network site.
+
+## Usage
+```php
+Query_Registry::set(
+    'collection_prompts', // Query name
+    'Collection Prompts', // Query label
+    function(array $args, $query_obj, Query $query) { // Callback for query args
+        return array_merge($args, [
+                'post_type' => 'posts',
+            ]
+        );
+    }
+)->multisite_control(true);
+```
