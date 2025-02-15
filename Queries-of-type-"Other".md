@@ -14,7 +14,7 @@ Here is a generic example of registering a custom query:
 Query_Registry::set(
     'custom_query_name', // Query name
     'Custom Query Label', // Query label
-    function( array $args, $query_obj, Query $query ) { // Callback for query args
+    function( array $args, \Bricks\Query $query_obj, Query $query ) { // Callback for query args
         
         // Placeholder return, replace with actual logic
         $data = get_custom_data();
